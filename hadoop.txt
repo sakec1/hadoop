@@ -1,0 +1,81 @@
+
+#!/bin/bash
+
+# ==========================================
+# HADOOP HDFS PRACTICAL
+# ==========================================
+
+# 1. MAKE DIRECTORY
+# Create a directory in HDFS
+hadoop fs -mkdir -p /student/data
+
+# 2. LIST DIRECTORY CONTENTS
+# List contents of HDFS root directory
+hadoop fs -ls /
+
+# List contents of student directory
+hadoop fs -ls /student
+
+# List all files and subdirectories recursively
+hadoop fs -ls -R /student
+
+# 3. CREATE LOCAL FILES
+# Create sample files in local system
+echo "Hello Hadoop" > file1.txt
+echo "Welcome to HDFS" > file2.txt
+
+# 4. COPY FILES TO HDFS
+# Copy local file to HDFS
+hadoop fs -put file1.txt /student/data
+
+# Copy another local file to HDFS
+hadoop fs -copyFromLocal file2.txt /student/data
+
+# 5. READ FILE CONTENT
+# Display contents of an HDFS file
+hadoop fs -cat /student/data/file1.txt
+
+# Display first few lines of a file
+hadoop fs -cat /student/data/file2.txt | head
+
+# 6. COPY FILE WITHIN HDFS
+# Copy file from one HDFS location to another
+hadoop fs -cp /student/data/file1.txt /student/file1_copy.txt
+
+# 7. MOVE FILE
+# Move file to another HDFS directory
+hadoop fs -mv /student/data/file2.txt /student/file2.txt
+
+# 8. RENAME FILE
+# Rename a file in HDFS
+hadoop fs -mv /student/data/file1.txt /student/data/renamed.txt
+
+# 9. DELETE FILE
+# Delete a specific file from HDFS
+hadoop fs -rm /student/data/renamed.txt
+
+# Delete another file
+hadoop fs -rm /student/file1_copy.txt
+
+# 10. MERGE FILES
+# Create another local file
+echo "Third file data" > file3.txt
+
+# Upload third file to HDFS
+hadoop fs -put file3.txt /student/data
+
+# Merge all files in HDFS directory into one local file
+hadoop fs -getmerge /student/data /home/cloudera/merged.txt
+
+# Read merged file
+cat /home/cloudera/merged.txt
+
+# 11. DELETE DIRECTORY
+# Delete directory and all its contents recursively
+hadoop fs -rm -r /student
+
+# ==========================================
+# END OF HADOOP PRACTICAL
+# ==========================================
+
+echo "Hadoop HDFS practical completed!"
